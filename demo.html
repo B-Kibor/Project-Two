@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Ready</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f5f5; }
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        .header { text-align: center; margin-bottom: 20px; }
+        .title { font-size: 1.8rem; font-weight: bold; }
+        .subtitle { color: #666; margin-top: 5px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .card { background: white; border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .card:hover { transform: translateY(-1px); }
+        .icon { font-size: 2rem; margin-bottom: 5px; }
+        .name { font-size: 0.9rem; font-weight: 600; }
+        .nav { display: flex; gap: 10px; }
+        .nav-btn { flex: 1; background: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; }
+        .guide { display: none; background: white; border-radius: 12px; padding: 20px; margin-top: 15px; }
+        .back { background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-right: 10px; }
+        .tabs { display: flex; margin: 15px 0; }
+        .tab { flex: 1; padding: 10px; background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { border-bottom-color: #007AFF; color: #007AFF; }
+        .step { background: #f8f9fa; padding: 10px; margin: 5px 0; border-radius: 6px; font-size: 0.9rem; }
+        .danger { background: #fff5f5; border-left: 3px solid #dc3545; }
+        .acc-btn { position: fixed; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 20px; background: #007AFF; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <button class="acc-btn" onclick="alert('Accessibility: Large Text, High Contrast, Read Aloud available in mobile app')">♿</button>
+    
+    <div class="container">
+        <div id="home">
+            <div class="header">
+                <h1 class="title">Emergency Ready</h1>
+                <p class="subtitle">Works offline. Stay safe.</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card" onclick="show('flood','🌊','Flood')">
+                    <div class="icon">🌊</div>
+                    <div class="name">Flood</div>
+                </div>
+                <div class="card" onclick="show('fire','🔥','Fire')">
+                    <div class="icon">🔥</div>
+                    <div class="name">Fire</div>
+                </div>
+                <div class="card" onclick="show('earthquake','🌍','Earthquake')">
+                    <div class="icon">🌍</div>
+                    <div class="name">Earthquake</div>
+                </div>
+                <div class="card" onclick="show('storm','⛈️','Storm')">
+                    <div class="icon">⛈️</div>
+                    <div class="name">Storm</div>
+                </div>
+                <div class="card" onclick="show('power','⚡','Power Out')">
+                    <div class="icon">⚡</div>
+                    <div class="name">Power Out</div>
+                </div>
+                <div class="card" onclick="show('medical','🩺','Medical')">
+                    <div class="icon">🩺</div>
+                    <div class="name">Medical</div>
+                </div>
+            </div>
+            
+            <div class="nav">
+                <button class="nav-btn" onclick="alert('🔦 Flashlight\n📢 SOS Alarm\n📞 Call 911\n📍 Share Location\n\nWeb demo - full features on mobile')">🧰 Tools</button>
+                <button class="nav-btn" onclick="alert('📱 Works Offline\n🔒 No Data Collection\n♿ Accessible Design\n\nEmergency: 911')">⚙️ Settings</button>
+            </div>
+        </div>
+        
+        <div id="guide" class="guide">
+            <div>
+                <button class="back" onclick="home()">←</button>
+                <span id="g-icon"></span>
+                <span id="g-title"></span>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="tab('before')">BEFORE</button>
+                <button class="tab" onclick="tab('during')">DURING</button>
+                <button class="tab" onclick="tab('after')">AFTER</button>
+            </div>
+            
+            <div id="content"></div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            flood: {
+                before: ['Move to higher ground', 'Pack emergency kit', 'Turn off utilities', 'Store clean water'],
+                during: ['Stay on higher ground', 'Avoid moving water', 'Do NOT drive through floods', 'Call for help if trapped'],
+                after: ['Wait for all-clear', 'Check for injuries', 'Do NOT enter damaged buildings', 'Document damage']
+            },
+            fire: {
+                before: ['Create defensible space', 'Have evacuation plan', 'Keep documents handy', 'Install smoke detectors'],
+                during: ['Evacuate if ordered', 'Stay low in smoke', 'Do NOT use elevators', 'Close doors behind you'],
+                after: ['Wait for clearance', 'Check for hot spots', 'Do NOT enter damaged areas', 'Contact insurance']
+            },
+            earthquake: {
+                before: ['Secure furniture', 'Know safe spots', 'Practice drop/cover/hold', 'Store supplies'],
+                during: ['Drop, cover, hold on', 'Stay away from windows', 'Do NOT run outside', 'Protect head/neck'],
+                after: ['Check for injuries', 'Look for hazards', 'Do NOT use damaged utilities', 'Expect aftershocks']
+            },
+            storm: {
+                before: ['Secure outdoor items', 'Stock supplies', 'Charge devices', 'Fill tub with water'],
+                during: ['Stay indoors', 'Avoid windows', 'Do NOT go outside', 'Listen to radio'],
+                after: ['Check damage', 'Avoid power lines', 'Do NOT touch wet electrical', 'Report outages']
+            },
+            power: {
+                before: ['Keep flashlights ready', 'Have battery radio', 'Stock food', 'Charge devices'],
+                during: ['Use flashlights not candles', 'Keep fridge closed', 'Do NOT use gas for heat', 'Stay warm'],
+                after: ['Check food safety', 'Reset devices', 'Do NOT overload circuits', 'Restock supplies']
+            },
+            medical: {
+                before: ['Learn first aid', 'Stock first aid kit', 'Know emergency numbers', 'Have medical info ready'],
+                during: ['Call 911 immediately', 'Stay calm', 'Do NOT move injured unless unsafe', 'Apply pressure to wounds'],
+                after: ['Follow up with care', 'Document incident', 'Do NOT assume all is fine', 'Restock supplies']
+            }
+        };
+
+        let current = '', phase = 'before';
+
+        function show(disaster, icon, title) {
+            current = disaster;
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('guide').style.display = 'block';
+            document.getElementById('g-icon').textContent = icon;
+            document.getElementById('g-title').textContent = title;
+            tab('before');
+        }
+
+        function home() {
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('guide').style.display = 'none';
+        }
+
+        function tab(p) {
+            phase = p;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const steps = data[current][p];
+            document.getElementById('content').innerHTML = steps.map(step => {
+                const danger = step.includes('Do NOT') || step.includes('don\'t');
+                const icon = danger ? '❌' : '✅';
+                const cls = danger ? 'step danger' : 'step';
+                return `<div class="${cls}">${icon} ${step}</div>`;
+            }).join('');
+        }
+    </script>
+</body>
+</html>

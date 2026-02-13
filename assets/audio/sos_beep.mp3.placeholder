@@ -1,0 +1,3 @@
+# This is a placeholder for the SOS beep audio file
+# In production, replace with actual audio file: sos_beep.mp3
+# The file should contain a repeating SOS pattern (3 short, 3 long, 3 short beeps)

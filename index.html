@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Ready</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .disaster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .disaster-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .disaster-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .disaster-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .disaster-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .bottom-nav {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        
+        .nav-button:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .nav-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .nav-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .accessibility-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            background: #007AFF;
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .guide-container {
+            display: none;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        .guide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+        
+        .guide-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom-color: #007AFF;
+            color: #007AFF;
+        }
+        
+        .guide-content {
+            line-height: 1.6;
+        }
+        
+        .guide-step {
+            background: #f8f9fa;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .guide-step:hover {
+            background: #e9ecef;
+        }
+        
+        .danger-step {
+            background: #fff5f5;
+            border-left: 4px solid #dc3545;
+        }
+        
+        @media (max-width: 600px) {
+            .disaster-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .bottom-nav {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="accessibility-btn" onclick="toggleAccessibility()">♿</button>
+    
+    <div class="container">
+        <div id="home-screen">
+            <div class="header">
+                <h1 class="title">Emergency Ready</h1>
+                <p class="subtitle">Works offline. Stay safe.</p>
+            </div>
+            
+            <div class="disaster-grid">
+                <div class="disaster-card" onclick="showGuide('flood', '🌊', 'Flood')">
+                    <div class="disaster-icon">🌊</div>
+                    <div class="disaster-name">Flood</div>
+                </div>
+                <div class="disaster-card" onclick="showGuide('fire', '🔥', 'Fire')">
+                    <div class="disaster-icon">🔥</div>
+                    <div class="disaster-name">Fire</div>
+                </div>
+                <div class="disaster-card" onclick="showGuide('earthquake', '🌍', 'Earthquake')">
+                    <div class="disaster-icon">🌍</div>
+                    <div class="disaster-name">Earthquake</div>
+                </div>
+                <div class="disaster-card" onclick="showGuide('storm', '⛈️', 'Storm')">
+                    <div class="disaster-icon">⛈️</div>
+                    <div class="disaster-name">Storm</div>
+                </div>
+                <div class="disaster-card" onclick="showGuide('power', '⚡', 'Power Outage')">
+                    <div class="disaster-icon">⚡</div>
+                    <div class="disaster-name">Power Outage</div>
+                </div>
+                <div class="disaster-card" onclick="showGuide('medical', '🩺', 'Medical Emergency')">
+                    <div class="disaster-icon">🩺</div>
+                    <div class="disaster-name">Medical Emergency</div>
+                </div>
+            </div>
+            
+            <div class="bottom-nav">
+                <a href="#" class="nav-button" onclick="showTools()">
+                    <div class="nav-icon">🧰</div>
+                    <div class="nav-text">Emergency Tools</div>
+                </a>
+                <a href="#" class="nav-button" onclick="showSettings()">
+                    <div class="nav-icon">⚙️</div>
+                    <div class="nav-text">Settings</div>
+                </a>
+            </div>
+        </div>
+        
+        <div id="guide-screen" class="guide-container">
+            <div class="guide-header">
+                <button class="back-btn" onclick="showHome()">←</button>
+                <span id="guide-icon" class="disaster-icon"></span>
+                <span id="guide-title" class="guide-title"></span>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('before')">BEFORE</button>
+                <button class="tab" onclick="showTab('during')">DURING</button>
+                <button class="tab" onclick="showTab('after')">AFTER</button>
+            </div>
+            
+            <div id="guide-content" class="guide-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const disasterData = {
+            flood: {
+                before: ['Move to higher ground', 'Pack emergency kit', 'Turn off utilities if safe', 'Store clean drinking water'],
+                during: ['Stay on higher ground', 'Avoid moving water', 'Do NOT drive through flooded roads', 'Call for help if trapped'],
+                after: ['Wait for all-clear from authorities', 'Check for injuries', 'Do NOT enter damaged buildings', 'Document damage with photos']
+            },
+            fire: {
+                before: ['Create defensible space', 'Have evacuation plan ready', 'Keep important documents handy', 'Install smoke detectors'],
+                during: ['Evacuate immediately if ordered', 'Stay low if smoke present', 'Do NOT use elevators', 'Close doors behind you'],
+                after: ['Wait for fire department clearance', 'Check for hot spots', 'Do NOT enter damaged structures', 'Contact insurance company']
+            },
+            earthquake: {
+                before: ['Secure heavy furniture', 'Know safe spots in each room', 'Practice drop, cover, hold', 'Store emergency supplies'],
+                during: ['Drop, cover, and hold on', 'Stay away from windows', 'Do NOT run outside during shaking', 'Protect your head and neck'],
+                after: ['Check for injuries', 'Look for hazards', 'Do NOT use damaged chimneys', 'Be ready for aftershocks']
+            },
+            storm: {
+                before: ['Secure outdoor items', 'Stock up on supplies', 'Charge all devices', 'Fill bathtub with water'],
+                during: ['Stay indoors', 'Avoid windows', 'Do NOT go outside', 'Listen to weather radio'],
+                after: ['Check for damage', 'Avoid downed power lines', 'Do NOT touch electrical equipment', 'Report outages to utilities']
+            },
+            power: {
+                before: ['Keep flashlights ready', 'Have battery radio', 'Stock non-perishable food', 'Charge portable devices'],
+                during: ['Use flashlights, not candles', 'Keep refrigerator closed', 'Do NOT use gas stove for heat', 'Stay warm with layers'],
+                after: ['Check food safety', 'Reset clocks and alarms', 'Do NOT overload circuits when power returns', 'Restock emergency supplies']
+            },
+            medical: {
+                before: ['Learn basic first aid', 'Keep first aid kit stocked', 'Know emergency numbers', 'Have medical information ready'],
+                during: ['Call emergency services immediately', 'Stay calm and follow instructions', 'Do NOT move injured person unless unsafe', 'Apply pressure to bleeding wounds'],
+                after: ['Follow up with medical care', 'Document what happened', 'Do NOT assume everything is fine', 'Restock used medical supplies']
+            }
+        };
+
+        let currentDisaster = '';
+        let currentTab = 'before';
+
+        function showGuide(disaster, icon, title) {
+            currentDisaster = disaster;
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('guide-screen').style.display = 'block';
+            document.getElementById('guide-icon').textContent = icon;
+            document.getElementById('guide-title').textContent = title;
+            showTab('before');
+        }
+
+        function showHome() {
+            document.getElementById('home-screen').style.display = 'block';
+            document.getElementById('guide-screen').style.display = 'none';
+        }
+
+        function showTab(tab) {
+            currentTab = tab;
+            
+            // Update tab buttons
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Show content
+            const content = document.getElementById('guide-content');
+            const steps = disasterData[currentDisaster][tab];
+            
+            content.innerHTML = steps.map(step => {
+                const isDanger = step.toLowerCase().includes('do not') || step.toLowerCase().includes('don\'t');
+                const icon = isDanger ? '❌' : '✅';
+                const className = isDanger ? 'guide-step danger-step' : 'guide-step';
+                return `<div class="${className}" onclick="speakText('${step}')">${icon} ${step}</div>`;
+            }).join('');
+        }
+
+        function showTools() {
+            alert('Emergency Tools:\n\n🔦 Flashlight - Not available in web browser\n📢 SOS Alarm - Not available in web browser\n📞 Emergency Call - Would call 911 on mobile\n📍 Share Location - Not available in web browser\n\nThis is a web demo. Full functionality available on mobile devices.');
+        }
+
+        function showSettings() {
+            alert('Settings:\n\n📱 Works Offline - All guides stored locally\n🔒 Privacy First - No data collection\n♿ Accessible - Designed for all users\n\nEmergency Numbers:\n• Emergency Services: 911\n• Poison Control: 1-800-222-1222\n• Red Cross: 1-800-733-2767');
+        }
+
+        function toggleAccessibility() {
+            alert('Accessibility Options:\n\n🔠 Large Text\n🎨 High Contrast\n🔊 Read Aloud\n🌙 Low Light\n\nThis is a web demo. Full accessibility features available in the mobile app.');
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.8;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Emergency Ready - Web Demo Loaded');
+        });
+    </script>
+</body>
+</html>

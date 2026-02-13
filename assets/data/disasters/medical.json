@@ -1,0 +1,33 @@
+{
+  "id": "medical",
+  "title": "Medical Emergency",
+  "icon": "🩺",
+  "version": 1,
+  "before": [
+    "Learn basic first aid and CPR",
+    "Keep first aid kit well-stocked",
+    "Know emergency contact numbers",
+    "Have medical information readily available",
+    "Do NOT delay calling for help when needed"
+  ],
+  "during": [
+    "Call emergency services immediately",
+    "Stay calm and follow dispatcher instructions",
+    "Do NOT move injured person unless unsafe location",
+    "Apply direct pressure to bleeding wounds",
+    "Monitor breathing and consciousness"
+  ],
+  "after": [
+    "Follow up with medical care as directed",
+    "Document what happened for medical records",
+    "Do NOT assume everything is fine",
+    "Restock used medical supplies",
+    "Review what worked and what didn't"
+  ],
+  "warnings": [
+    "Moving spinal injury victims can cause paralysis",
+    "Aspirin can worsen some medical conditions",
+    "Shock can be life-threatening",
+    "Some medications expire and become dangerous"
+  ]
+}

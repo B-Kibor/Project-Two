@@ -1,0 +1,10 @@
+127.0.0.1 - - [13/Feb/2026 10:35:30] "GET /premium.html HTTP/1.1" 200 -
+127.0.0.1 - - [13/Feb/2026 10:35:31] code 404, message File not found
+127.0.0.1 - - [13/Feb/2026 10:35:31] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [13/Feb/2026 10:37:51] "GET /premium.html HTTP/1.1" 200 -
+127.0.0.1 - - [13/Feb/2026 10:37:53] "GET /premium.html HTTP/1.1" 304 -
+127.0.0.1 - - [13/Feb/2026 10:38:14] "GET /premium.html HTTP/1.1" 304 -
+127.0.0.1 - - [13/Feb/2026 10:39:33] "GET /premium.html HTTP/1.1" 200 -
+127.0.0.1 - - [13/Feb/2026 10:39:34] "GET /premium.html HTTP/1.1" 304 -
+127.0.0.1 - - [13/Feb/2026 10:39:36] "GET /premium.html HTTP/1.1" 304 -
+127.0.0.1 - - [13/Feb/2026 10:40:21] "GET /premium.html HTTP/1.1" 200 -

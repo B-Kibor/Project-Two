@@ -1,0 +1,33 @@
+{
+  "id": "flood",
+  "title": "Flood",
+  "icon": "🌊",
+  "version": 1,
+  "before": [
+    "Move valuables to higher ground",
+    "Store clean drinking water",
+    "Charge your phone and power bank",
+    "Turn off utilities if safe to do so",
+    "Pack emergency kit with essentials"
+  ],
+  "during": [
+    "Move to higher ground immediately",
+    "Do NOT walk through flood water",
+    "Avoid electrical equipment",
+    "Stay away from moving water",
+    "Call for help if trapped"
+  ],
+  "after": [
+    "Avoid flood water until authorities say it is safe",
+    "Boil water before drinking",
+    "Check for structural damage",
+    "Document damage with photos",
+    "Contact insurance company"
+  ],
+  "warnings": [
+    "Flood water may contain sewage and chemicals",
+    "Hidden objects can cause serious injury",
+    "6 inches of moving water can knock you down",
+    "12 inches can carry away a vehicle"
+  ]
+}

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Ready - Premium</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 30px;
+            position: relative;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .header { 
+            text-align: center; 
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .title { 
+            font-size: 5rem; 
+            font-weight: 900;
+            color: white;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+        
+        .subtitle { 
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 24px; 
+            margin-bottom: 30px;
+        }
+        
+        .card { 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.98) 100%);
+            backdrop-filter: blur(20px);
+            border-radius: 20px; 
+            padding: 40px; 
+            text-align: center; 
+            cursor: pointer;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card:hover { 
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.4);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+        
+        .icon { 
+            font-size: 5rem; 
+            margin-bottom: 20px;
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .name { 
+            font-size: 1.4rem; 
+            font-weight: 800;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .nav { 
+            display: flex; 
+            gap: 20px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .nav-btn { 
+            flex: 1; 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 25px; 
+            border-radius: 20px; 
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(102, 126, 234, 0.3);
+        }
+        
+        .guide { 
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .guide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 30px;
+        }
+        
+        .back { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none; 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+            margin-right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .back:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .guide-title-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .guide-icon {
+            font-size: 3rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+        
+        .guide-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #2d3748;
+        }
+        
+        .tabs { 
+            display: flex; 
+            margin: 0 30px 30px 30px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 15px;
+            padding: 5px;
+        }
+        
+        .tab { 
+            flex: 1; 
+            padding: 18px; 
+            background: none; 
+            border: none; 
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #4a5568;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        
+        .tab.active { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .content {
+            padding: 0 30px 30px 30px;
+        }
+        
+        .step { 
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            padding: 24px 30px; 
+            margin: 15px 0; 
+            border-radius: 15px; 
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1a202c;
+            transition: all 0.3s ease;
+            border-left: 5px solid rgba(102, 126, 234, 0.3);
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step:hover {
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.25);
+            border-left-color: rgba(102, 126, 234, 0.6);
+        }
+        
+        .danger { 
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.15) 100%);
+            border-left-color: #ef4444;
+            border-left-width: 6px;
+            font-weight: 700;
+        }
+        
+        .danger:hover {
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+        
+        .acc-btn { 
+            position: fixed; 
+            top: 30px; 
+            right: 30px; 
+            width: 60px; 
+            height: 60px; 
+            border-radius: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            border: none; 
+            cursor: pointer;
+            font-size: 1.8rem;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .acc-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+        
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .title { font-size: 2.5rem; }
+            .grid { grid-template-columns: repeat(2, 1fr); }
+            .nav { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <button class="acc-btn" onclick="showAccessibility()">♿</button>
+    
+    <div class="container">
+        <div id="home">
+            <div class="header">
+                <h1 class="title">Emergency Ready</h1>
+                <p class="subtitle">Premium Emergency Preparedness • Works Offline</p>
+            </div>
+            
+            <div class="grid">
+                <div class="card" onclick="show('flood','🌊','Flood')" style="animation-delay: 0.1s">
+                    <span class="badge">PRIORITY</span>
+                    <div class="icon">🌊</div>
+                    <div class="name">Flood Emergency</div>
+                </div>
+                <div class="card" onclick="show('fire','🔥','Fire')" style="animation-delay: 0.2s">
+                    <span class="badge">CRITICAL</span>
+                    <div class="icon">🔥</div>
+                    <div class="name">Fire Emergency</div>
+                </div>
+                <div class="card" onclick="show('earthquake','🌍','Earthquake')" style="animation-delay: 0.3s">
+                    <span class="badge">URGENT</span>
+                    <div class="icon">🌍</div>
+                    <div class="name">Earthquake</div>
+                </div>
+                <div class="card" onclick="show('storm','⛈️','Storm')" style="animation-delay: 0.4s">
+                    <span class="badge">ALERT</span>
+                    <div class="icon">⛈️</div>
+                    <div class="name">Severe Storm</div>
+                </div>
+                <div class="card" onclick="show('power','⚡','Power Outage')" style="animation-delay: 0.5s">
+                    <span class="badge">COMMON</span>
+                    <div class="icon">⚡</div>
+                    <div class="name">Power Outage</div>
+                </div>
+                <div class="card" onclick="show('medical','🩺','Medical')" style="animation-delay: 0.6s">
+                    <span class="badge">VITAL</span>
+                    <div class="icon">🩺</div>
+                    <div class="name">Medical Crisis</div>
+                </div>
+            </div>
+            
+            <div class="nav">
+                <button class="nav-btn" onclick="showTools()">🧰 Emergency Toolkit</button>
+                <button class="nav-btn" onclick="showSettings()">⚙️ Premium Settings</button>
+            </div>
+        </div>
+        
+        <div id="guide" class="guide glass">
+            <div class="guide-header">
+                <button class="back" onclick="home()">←</button>
+                <div class="guide-title-container">
+                    <span id="g-icon" class="guide-icon"></span>
+                    <span id="g-title" class="guide-title"></span>
+                </div>
+            </div>
+            
+            <div class="tabs">
+                <button class="tab active" onclick="tab('before')">BEFORE</button>
+                <button class="tab" onclick="tab('during')">DURING</button>
+                <button class="tab" onclick="tab('after')">AFTER</button>
+            </div>
+            
+            <div id="content" class="content"></div>
+        </div>
+    </div>
+
+    <script>
+        const data = {
+            flood: {
+                before: ['Move to higher ground immediately', 'Pack emergency survival kit', 'Turn off utilities if safe to do so', 'Store clean drinking water', 'Secure important documents'],
+                during: ['Stay on higher ground at all times', 'Avoid moving water completely', 'Do NOT drive through flooded roads', 'Call emergency services if trapped', 'Monitor weather updates'],
+                after: ['Wait for official all-clear from authorities', 'Check for injuries and hazards', 'Do NOT enter damaged buildings', 'Document all damage with photos', 'Contact insurance immediately']
+            },
+            fire: {
+                before: ['Create defensible space around property', 'Have detailed evacuation plan ready', 'Keep important documents accessible', 'Install smoke detectors everywhere', 'Prepare emergency supplies'],
+                during: ['Evacuate immediately if ordered', 'Stay low if smoke is present', 'Do NOT use elevators ever', 'Close all doors behind you', 'Call 911 from safe location'],
+                after: ['Wait for fire department clearance', 'Check for hot spots carefully', 'Do NOT enter damaged structures', 'Contact insurance company', 'Document all losses']
+            },
+            earthquake: {
+                before: ['Secure all heavy furniture to walls', 'Know safe spots in every room', 'Practice drop, cover, and hold on', 'Store emergency supplies', 'Create family communication plan'],
+                during: ['Drop, cover, and hold on immediately', 'Stay away from windows and glass', 'Do NOT run outside during shaking', 'Protect your head and neck', 'Stay calm and wait'],
+                after: ['Check for injuries and provide aid', 'Look for structural hazards', 'Do NOT use damaged utilities', 'Expect aftershocks to occur', 'Listen to emergency broadcasts']
+            },
+            storm: {
+                before: ['Secure all outdoor items', 'Stock up on essential supplies', 'Charge all electronic devices', 'Fill bathtub with water', 'Review evacuation routes'],
+                during: ['Stay indoors away from windows', 'Avoid all windows and glass', 'Do NOT go outside for any reason', 'Listen to weather radio updates', 'Stay in interior rooms'],
+                after: ['Check for structural damage', 'Avoid all downed power lines', 'Do NOT touch wet electrical equipment', 'Report outages to utilities', 'Help neighbors if safe']
+            },
+            power: {
+                before: ['Keep flashlights and batteries ready', 'Have battery-powered radio available', 'Stock non-perishable food items', 'Charge all portable devices', 'Fill containers with water'],
+                during: ['Use flashlights instead of candles', 'Keep refrigerator and freezer closed', 'Do NOT use gas stove for heating', 'Stay warm with layers of clothing', 'Conserve phone battery'],
+                after: ['Check food safety in refrigerator', 'Reset all clocks and devices', 'Do NOT overload circuits when power returns', 'Restock emergency supplies', 'Report extended outages']
+            },
+            medical: {
+                before: ['Learn comprehensive first aid', 'Keep first aid kit fully stocked', 'Know all emergency contact numbers', 'Have medical information readily available', 'Take first aid training'],
+                during: ['Call 911 immediately without delay', 'Stay calm and follow dispatcher instructions', 'Do NOT move injured person unless location unsafe', 'Apply direct pressure to bleeding wounds', 'Monitor breathing and consciousness'],
+                after: ['Follow up with professional medical care', 'Document incident details thoroughly', 'Do NOT assume everything is fine', 'Restock all used medical supplies', 'Review response and improve']
+            }
+        };
+
+        let current = '', phase = 'before';
+
+        function show(disaster, icon, title) {
+            current = disaster;
+            document.getElementById('home').style.display = 'none';
+            document.getElementById('guide').style.display = 'block';
+            document.getElementById('g-icon').textContent = icon;
+            document.getElementById('g-title').textContent = title;
+            tab('before');
+        }
+
+        function home() {
+            document.getElementById('home').style.display = 'block';
+            document.getElementById('guide').style.display = 'none';
+        }
+
+        function tab(p) {
+            phase = p;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const steps = data[current][p];
+            document.getElementById('content').innerHTML = steps.map(step => {
+                const danger = step.includes('Do NOT') || step.includes('don\'t');
+                const icon = danger ? '❌' : '✅';
+                const cls = danger ? 'step danger' : 'step';
+                return `<div class="${cls}">${icon} ${step}</div>`;
+            }).join('');
+        }
+
+        function showTools() {
+            alert('🧰 PREMIUM EMERGENCY TOOLKIT\n\n🔦 Advanced Flashlight System\n📢 SOS Alarm with GPS Broadcasting\n📞 Direct Emergency Services Line\n📍 Real-time Location Sharing\n🚨 Panic Button with Auto-Alert\n💊 Medical Information Access\n\n⚠️ Web Demo - Full features available on mobile app');
+        }
+
+        function showSettings() {
+            alert('⚙️ PREMIUM SETTINGS\n\n📱 100% Offline Capability\n🔒 Military-Grade Privacy\n♿ Advanced Accessibility Suite\n🌍 Multi-Language Support\n🎨 Customizable Themes\n📊 Emergency Analytics\n\n📞 Emergency Contacts:\n• Emergency Services: 911\n• Poison Control: 1-800-222-1222\n• Red Cross: 1-800-733-2767\n\n✨ Premium Edition v1.0');
+        }
+
+        function showAccessibility() {
+            alert('♿ PREMIUM ACCESSIBILITY\n\n🔠 Dynamic Text Scaling\n🎨 High Contrast Modes\n🔊 Advanced Text-to-Speech\n🌙 Low Light Optimization\n👆 Motor Assistance Mode\n🧠 Cognitive Support Features\n🌐 RTL Language Support\n\n⚡ Quick Presets:\n• Panic Mode\n• Elderly Mode\n• Low Vision Mode\n\nFull features available in mobile app');
+        }
+    </script>
+</body>
+</html>

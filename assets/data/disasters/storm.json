@@ -1,0 +1,33 @@
+{
+  "id": "storm",
+  "title": "Storm",
+  "icon": "⛈️",
+  "version": 1,
+  "before": [
+    "Secure outdoor furniture and objects",
+    "Stock up on food and water",
+    "Charge all electronic devices",
+    "Fill bathtub with water",
+    "Do NOT ignore weather warnings"
+  ],
+  "during": [
+    "Stay indoors and away from windows",
+    "Avoid using electrical equipment",
+    "Do NOT go outside during the storm",
+    "Listen to weather radio for updates",
+    "Stay in interior rooms on lowest floor"
+  ],
+  "after": [
+    "Check for damage before going outside",
+    "Avoid downed power lines",
+    "Do NOT touch electrical equipment if wet",
+    "Report power outages to utilities",
+    "Use flashlights, not candles"
+  ],
+  "warnings": [
+    "Lightning can strike 10 miles from storm",
+    "Downed power lines may still be energized",
+    "Flash flooding can occur hours after storm",
+    "Tornadoes can form quickly during storms"
+  ]
+}

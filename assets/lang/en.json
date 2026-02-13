@@ -1,0 +1,72 @@
+{
+  "app_title": "Emergency Ready",
+  "app_subtitle": "Works offline. Stay safe.",
+  
+  "nav_back": "Back",
+  "nav_home": "Home",
+  "nav_settings": "Settings",
+  "nav_emergency_tools": "Emergency Tools",
+  
+  "accessibility_title": "Accessibility",
+  "accessibility_large_text": "Large Text",
+  "accessibility_high_contrast": "High Contrast",
+  "accessibility_read_aloud": "Read Aloud",
+  "accessibility_low_light": "Low Light",
+  "accessibility_close": "Close",
+  
+  "phase_before": "BEFORE",
+  "phase_during": "DURING", 
+  "phase_after": "AFTER",
+  
+  "disaster_flood": "Flood",
+  "disaster_fire": "Fire",
+  "disaster_earthquake": "Earthquake",
+  "disaster_storm": "Storm",
+  "disaster_power_outage": "Power Outage",
+  "disaster_medical": "Medical Emergency",
+  
+  "tool_flashlight": "Flashlight",
+  "tool_sos_alarm": "SOS Alarm",
+  "tool_emergency_call": "Emergency Call",
+  "tool_share_location": "Share Location",
+  
+  "status_on": "ON",
+  "status_off": "OFF",
+  "status_active": "ACTIVE",
+  "status_tap_to_start": "TAP TO START",
+  "status_911": "911",
+  "status_sms": "SMS",
+  
+  "warning_title": "⚠️ Important Warnings",
+  "emergency_call_title": "Emergency Call",
+  "emergency_call_message": "Call emergency services?",
+  "cancel": "Cancel",
+  "call_911": "Call 911",
+  
+  "settings_emergency_numbers": "Emergency Numbers",
+  "settings_language": "Language",
+  "settings_about": "About",
+  "settings_version": "Emergency Ready v1.0.0",
+  "settings_reset_data": "Reset All Data",
+  
+  "emergency_services": "Emergency Services",
+  "poison_control": "Poison Control",
+  "red_cross": "Red Cross",
+  
+  "about_offline_title": "Works Offline",
+  "about_offline_desc": "All emergency guides are stored locally on your device",
+  "about_privacy_title": "Privacy First", 
+  "about_privacy_desc": "No data collection, no tracking, no login required",
+  "about_accessible_title": "Accessible",
+  "about_accessible_desc": "Designed for users with disabilities and emergency situations",
+  
+  "reset_data_title": "Reset Data",
+  "reset_data_message": "This will clear all cached data and reload from defaults. Continue?",
+  "reset": "Reset",
+  "data_reset_success": "Data reset successfully",
+  
+  "loading": "Loading...",
+  "error_flashlight": "Could not control flashlight",
+  "error_sos": "Could not start SOS alarm",
+  "error_messaging": "Could not open messaging app"
+}

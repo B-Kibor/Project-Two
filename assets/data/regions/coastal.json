@@ -1,0 +1,20 @@
+{
+  "id": "coastal",
+  "name": "Coastal Region",
+  "priority_disasters": ["flood", "storm", "fire"],
+  "specific_risks": [
+    "Hurricane and tropical storm surge",
+    "Coastal flooding and erosion",
+    "Salt water contamination",
+    "Evacuation route congestion"
+  ],
+  "emergency_contacts": {
+    "hurricane_center": "1-305-229-4404",
+    "coast_guard": "1-800-368-5647"
+  },
+  "evacuation_zones": [
+    "Know your evacuation zone (A, B, C, etc.)",
+    "Have multiple evacuation routes planned",
+    "Evacuate early to avoid traffic"
+  ]
+}

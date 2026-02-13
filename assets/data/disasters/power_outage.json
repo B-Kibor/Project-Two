@@ -1,0 +1,33 @@
+{
+  "id": "power_outage",
+  "title": "Power Outage",
+  "icon": "⚡",
+  "version": 1,
+  "before": [
+    "Keep flashlights and batteries ready",
+    "Have battery-powered or hand-crank radio",
+    "Stock non-perishable food and water",
+    "Charge portable devices",
+    "Do NOT rely only on phone flashlight"
+  ],
+  "during": [
+    "Use flashlights instead of candles",
+    "Keep refrigerator and freezer closed",
+    "Do NOT use gas stove or oven for heat",
+    "Dress in layers to stay warm",
+    "Conserve phone battery"
+  ],
+  "after": [
+    "Check food safety in refrigerator",
+    "Reset clocks and electronic devices",
+    "Do NOT overload circuits when power returns",
+    "Restock emergency supplies",
+    "Report extended outages"
+  ],
+  "warnings": [
+    "Never use generators indoors",
+    "Carbon monoxide from generators can be deadly",
+    "Spoiled food can cause serious illness",
+    "Candles cause house fires during outages"
+  ]
+}

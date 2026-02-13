@@ -1,0 +1,20 @@
+{
+  "id": "rural",
+  "name": "Rural Region",
+  "priority_disasters": ["fire", "storm", "power_outage"],
+  "specific_risks": [
+    "Limited emergency services response time",
+    "Wildfire spread in dry conditions",
+    "Isolation during severe weather",
+    "Well water contamination"
+  ],
+  "emergency_contacts": {
+    "county_sheriff": "Contact local sheriff department",
+    "volunteer_fire": "Contact local volunteer fire department"
+  },
+  "evacuation_zones": [
+    "Know multiple routes out of area",
+    "Have supplies for extended isolation",
+    "Coordinate with neighbors"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "app_title": "Emergencia Lista",
+  "app_subtitle": "Funciona sin internet. Mantente seguro.",
+  
+  "nav_back": "Atrás",
+  "nav_home": "Inicio",
+  "nav_settings": "Configuración",
+  "nav_emergency_tools": "Herramientas de Emergencia",
+  
+  "accessibility_title": "Accesibilidad",
+  "accessibility_large_text": "Texto Grande",
+  "accessibility_high_contrast": "Alto Contraste",
+  "accessibility_read_aloud": "Leer en Voz Alta",
+  "accessibility_low_light": "Luz Baja",
+  "accessibility_close": "Cerrar",
+  
+  "phase_before": "ANTES",
+  "phase_during": "DURANTE", 
+  "phase_after": "DESPUÉS",
+  
+  "disaster_flood": "Inundación",
+  "disaster_fire": "Incendio",
+  "disaster_earthquake": "Terremoto",
+  "disaster_storm": "Tormenta",
+  "disaster_power_outage": "Corte de Energía",
+  "disaster_medical": "Emergencia Médica",
+  
+  "tool_flashlight": "Linterna",
+  "tool_sos_alarm": "Alarma SOS",
+  "tool_emergency_call": "Llamada de Emergencia",
+  "tool_share_location": "Compartir Ubicación",
+  
+  "status_on": "ENCENDIDO",
+  "status_off": "APAGADO",
+  "status_active": "ACTIVO",
+  "status_tap_to_start": "TOCA PARA INICIAR",
+  "status_911": "911",
+  "status_sms": "SMS",
+  
+  "warning_title": "⚠️ Advertencias Importantes",
+  "emergency_call_title": "Llamada de Emergencia",
+  "emergency_call_message": "¿Llamar a servicios de emergencia?",
+  "cancel": "Cancelar",
+  "call_911": "Llamar 911",
+  
+  "settings_emergency_numbers": "Números de Emergencia",
+  "settings_language": "Idioma",
+  "settings_about": "Acerca de",
+  "settings_version": "Emergencia Lista v1.0.0",
+  "settings_reset_data": "Restablecer Todos los Datos",
+  
+  "emergency_services": "Servicios de Emergencia",
+  "poison_control": "Control de Envenenamiento",
+  "red_cross": "Cruz Roja",
+  
+  "about_offline_title": "Funciona Sin Internet",
+  "about_offline_desc": "Todas las guías de emergencia están almacenadas localmente en tu dispositivo",
+  "about_privacy_title": "Privacidad Primero", 
+  "about_privacy_desc": "Sin recopilación de datos, sin seguimiento, sin inicio de sesión requerido",
+  "about_accessible_title": "Accesible",
+  "about_accessible_desc": "Diseñado para usuarios con discapacidades y situaciones de emergencia",
+  
+  "reset_data_title": "Restablecer Datos",
+  "reset_data_message": "Esto borrará todos los datos en caché y recargará desde los valores predeterminados. ¿Continuar?",
+  "reset": "Restablecer",
+  "data_reset_success": "Datos restablecidos exitosamente",
+  
+  "loading": "Cargando...",
+  "error_flashlight": "No se pudo controlar la linterna",
+  "error_sos": "No se pudo iniciar la alarma SOS",
+  "error_messaging": "No se pudo abrir la aplicación de mensajes"
+}

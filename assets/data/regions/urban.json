@@ -1,0 +1,20 @@
+{
+  "id": "urban",
+  "name": "Urban Region",
+  "priority_disasters": ["fire", "power_outage", "medical"],
+  "specific_risks": [
+    "High-rise building evacuations",
+    "Traffic congestion during emergencies",
+    "Air quality issues",
+    "Infrastructure overload"
+  ],
+  "emergency_contacts": {
+    "city_emergency": "311",
+    "building_management": "Contact your building manager"
+  },
+  "evacuation_zones": [
+    "Know stairwell locations in your building",
+    "Identify assembly points",
+    "Have alternate routes planned"
+  ]
+}

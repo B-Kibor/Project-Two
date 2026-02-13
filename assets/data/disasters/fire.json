@@ -1,0 +1,33 @@
+{
+  "id": "fire",
+  "title": "Fire",
+  "icon": "🔥",
+  "version": 1,
+  "before": [
+    "Create defensible space around home",
+    "Have evacuation plan ready",
+    "Keep important documents handy",
+    "Install smoke detectors",
+    "Know two ways out of every room"
+  ],
+  "during": [
+    "Evacuate immediately if ordered",
+    "Stay low if smoke is present",
+    "Do NOT use elevators",
+    "Close doors behind you",
+    "Feel doors before opening"
+  ],
+  "after": [
+    "Wait for fire department clearance",
+    "Check for hot spots and embers",
+    "Do NOT enter damaged structures",
+    "Ventilate building to remove smoke",
+    "Contact insurance company"
+  ],
+  "warnings": [
+    "Smoke inhalation is the leading cause of fire deaths",
+    "Hot gases can burn your lungs",
+    "Fire spreads faster than you can run",
+    "Doors may be hot - check before opening"
+  ]
+}

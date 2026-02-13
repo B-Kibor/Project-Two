@@ -1,0 +1,33 @@
+{
+  "id": "earthquake",
+  "title": "Earthquake",
+  "icon": "🌍",
+  "version": 1,
+  "before": [
+    "Secure heavy furniture to walls",
+    "Know safe spots in each room",
+    "Practice drop, cover, and hold on",
+    "Store emergency supplies",
+    "Do NOT store heavy items up high"
+  ],
+  "during": [
+    "Drop, cover, and hold on",
+    "Stay away from windows and mirrors",
+    "Do NOT run outside during shaking",
+    "Protect your head and neck",
+    "Stay where you are until shaking stops"
+  ],
+  "after": [
+    "Check for injuries and hazards",
+    "Look for gas leaks and electrical damage",
+    "Do NOT use damaged chimneys or appliances",
+    "Be ready for aftershocks",
+    "Listen to emergency broadcasts"
+  ],
+  "warnings": [
+    "Most injuries occur from falling objects",
+    "Aftershocks can be as dangerous as main quake",
+    "Do not use matches or lighters if you smell gas",
+    "Elevators may be damaged - use stairs"
+  ]
+}

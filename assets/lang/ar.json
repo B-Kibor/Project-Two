@@ -1,0 +1,72 @@
+{
+  "app_title": "الاستعداد للطوارئ",
+  "app_subtitle": "يعمل بدون إنترنت. ابق آمناً.",
+  
+  "nav_back": "رجوع",
+  "nav_home": "الرئيسية",
+  "nav_settings": "الإعدادات",
+  "nav_emergency_tools": "أدوات الطوارئ",
+  
+  "accessibility_title": "إمكانية الوصول",
+  "accessibility_large_text": "نص كبير",
+  "accessibility_high_contrast": "تباين عالي",
+  "accessibility_read_aloud": "قراءة بصوت عالٍ",
+  "accessibility_low_light": "إضاءة منخفضة",
+  "accessibility_close": "إغلاق",
+  
+  "phase_before": "قبل",
+  "phase_during": "أثناء", 
+  "phase_after": "بعد",
+  
+  "disaster_flood": "فيضان",
+  "disaster_fire": "حريق",
+  "disaster_earthquake": "زلزال",
+  "disaster_storm": "عاصفة",
+  "disaster_power_outage": "انقطاع الكهرباء",
+  "disaster_medical": "طوارئ طبية",
+  
+  "tool_flashlight": "مصباح يدوي",
+  "tool_sos_alarm": "إنذار الاستغاثة",
+  "tool_emergency_call": "مكالمة طوارئ",
+  "tool_share_location": "مشاركة الموقع",
+  
+  "status_on": "تشغيل",
+  "status_off": "إيقاف",
+  "status_active": "نشط",
+  "status_tap_to_start": "اضغط للبدء",
+  "status_911": "911",
+  "status_sms": "رسالة نصية",
+  
+  "warning_title": "⚠️ تحذيرات مهمة",
+  "emergency_call_title": "مكالمة طوارئ",
+  "emergency_call_message": "الاتصال بخدمات الطوارئ؟",
+  "cancel": "إلغاء",
+  "call_911": "اتصل بـ 911",
+  
+  "settings_emergency_numbers": "أرقام الطوارئ",
+  "settings_language": "اللغة",
+  "settings_about": "حول",
+  "settings_version": "الاستعداد للطوارئ الإصدار 1.0.0",
+  "settings_reset_data": "إعادة تعيين جميع البيانات",
+  
+  "emergency_services": "خدمات الطوارئ",
+  "poison_control": "مكافحة السموم",
+  "red_cross": "الصليب الأحمر",
+  
+  "about_offline_title": "يعمل بدون إنترنت",
+  "about_offline_desc": "جميع أدلة الطوارئ مخزنة محلياً على جهازك",
+  "about_privacy_title": "الخصوصية أولاً", 
+  "about_privacy_desc": "لا جمع للبيانات، لا تتبع، لا حاجة لتسجيل الدخول",
+  "about_accessible_title": "قابل للوصول",
+  "about_accessible_desc": "مصمم للمستخدمين ذوي الإعاقة وحالات الطوارئ",
+  
+  "reset_data_title": "إعادة تعيين البيانات",
+  "reset_data_message": "سيؤدي هذا إلى مسح جميع البيانات المخزنة مؤقتاً وإعادة التحميل من الافتراضيات. المتابعة؟",
+  "reset": "إعادة تعيين",
+  "data_reset_success": "تم إعادة تعيين البيانات بنجاح",
+  
+  "loading": "جاري التحميل...",
+  "error_flashlight": "لا يمكن التحكم في المصباح اليدوي",
+  "error_sos": "لا يمكن بدء إنذار الاستغاثة",
+  "error_messaging": "لا يمكن فتح تطبيق الرسائل"
+}
